@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>宋华英 · AI 产品经理</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet">
+  <title>宋华英 | AI 产品经理</title>
+  <meta name="description" content="宋华英的 AI 产品作品集：AI 产品 0 到 1、企业知识库、工作流与 Agent 产品实践。">
+  <link rel="icon" href="owl-mark.png" type="image/png">
   <style>
     :root {
-      --color-game-night-black: #000000;
-      --color-card-white: #ffffff;
-      --color-signal-red: #fe2f2f;
-      --color-royal-violet: #7333f1;
-      --color-antique-gold: #d7b73b;
-      --font-helvetica: 'Inter', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, system-ui, Arial, sans-serif;
+      --color-game-night-black: #070707;
+      --color-card-white: #f7f7f3;
+      --color-signal-red: #c6322d;
+      --color-soft-gray: #e8e8e2;
+      --color-muted-red: #f0d9d7;
+      --font-helvetica: 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, system-ui, Arial, sans-serif;
       --card-w: 180px;
       --card-h: 252px;
       --page-max-width: 1200px;
@@ -94,7 +93,9 @@
     .btn-on-light { color: var(--color-game-night-black); box-shadow: rgb(0,0,0) 0px 0px 0px 2px inset; }
     .btn-on-light:hover { background: var(--color-game-night-black); color: var(--color-card-white); }
     .btn-fill-red { background: var(--color-signal-red); color: var(--color-card-white); box-shadow: rgb(255,255,255) 0px 0px 0px 2px inset; }
-    .btn-fill-red:hover { background: var(--color-card-white); color: var(--color-signal-red); box-shadow: rgb(254,47,47) 0px 0px 0px 2px inset; }
+    .btn-fill-red:hover { background: var(--color-card-white); color: var(--color-signal-red); box-shadow: var(--color-signal-red) 0px 0px 0px 2px inset; }
+    .btn:active, .nav-cta:active, .nav-links a:active { transform: scale(0.98); }
+    a:focus-visible { outline: 3px solid var(--color-signal-red); outline-offset: 4px; }
 
     /* ============ 扑克牌 ============ */
     .table {
@@ -146,12 +147,15 @@
       text-align: center; padding: 0 20px;
     }
     .card.front .card-brand {
-      position: absolute; bottom: 16px; left: 0; right: 0;
-      text-align: center; font-size: 12px; font-weight: 800; opacity: 0.35;
+      position: absolute; bottom: 14px; left: 14px;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 800; line-height: 1; opacity: 0.76;
     }
-    .card.front.red { box-shadow: rgb(254, 47, 47) 0px 0px 0px 2px inset; }
-    .card.front.violet { box-shadow: rgb(115, 51, 241) 0px 0px 0px 2px inset; }
-    .card.front.gold { box-shadow: rgb(215, 183, 59) 0px 0px 0px 2px inset; }
+    .card-brand img {
+      width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto;
+    }
+    .card.front.red { box-shadow: var(--color-signal-red) 0px 0px 0px 2px inset; }
+    .card.front.violet, .card.front.gold { box-shadow: rgb(7, 7, 7) 0px 0px 0px 2px inset; }
 
     /* hover 拿起 + 白牌变黑 */
     .card-wrap:hover { transform: rotate(0deg) translateY(-16px); z-index: 99 !important; }
@@ -182,7 +186,7 @@
     /* ============ Hero ============ */
     .hero {
       position: relative;
-      min-height: max(960px, 110vh);
+      min-height: max(760px, 100dvh);
       background: var(--color-game-night-black);
       overflow: hidden;
     }
@@ -190,17 +194,17 @@
     /* 标题：头像右侧 */
     .hero-headline {
       position: absolute;
-      left: 26%;
-      top: 15%;
+      left: 25%;
+      top: 14%;
       z-index: 30;
-      max-width: 31%;
+      max-width: 40%;
     }
     .hero-headline .hero-wordmark {
       font-size: clamp(34px, 4vw, 46px);
       margin-bottom: 18px;
     }
     .hero-headline h1 {
-      font-size: clamp(30px, 4.2vw, 52px);
+      font-size: clamp(30px, 3.6vw, 48px);
       margin-bottom: 0;
     }
 
@@ -208,7 +212,7 @@
     .hero-content {
       position: absolute;
       left: 5%;
-      top: 51%;
+      top: 54%;
       z-index: 30;
       max-width: min(520px, 46%);
     }
@@ -225,43 +229,10 @@
       color: var(--color-card-white); opacity: 0.75; margin-bottom: 32px; max-width: 460px;
     }
     .hero .cta { display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-    .hero-tags span {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--color-card-white);
-      border-radius: var(--radius-pill);
-      padding: 6px 14px;
-      box-shadow: rgb(255, 255, 255) 0px 0px 0px 2px inset;
-    }
-    .hero-stats {
-      display: flex;
-      gap: 40px;
-      margin-bottom: 36px;
-    }
-    .hero-stats div {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--color-card-white);
-      opacity: 0.7;
-      line-height: 1.3;
-    }
-    .hero-stats b {
-      display: block;
-      font-size: 30px;
-      font-weight: 800;
-      color: var(--color-card-white);
-      opacity: 1;
-      letter-spacing: -0.01em;
-    }
 
     /* ============ 章节通用 ============ */
     section { position: relative; padding: var(--section-gap) 0; }
+    section[id] { scroll-margin-top: 72px; }
     .section-badge {
       display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.06em; border-radius: var(--radius-pill); padding: 6px 16px; margin-bottom: 24px;
@@ -269,8 +240,6 @@
     .section-badge.on-dark { color: var(--color-card-white); box-shadow: rgb(255,255,255) 0px 0px 0px 2px inset; }
     .section-badge.on-light { color: var(--color-game-night-black); box-shadow: rgb(0,0,0) 0px 0px 0px 2px inset; }
     .section-badge.red { color: var(--color-signal-red); box-shadow: rgb(254,47,47) 0px 0px 0px 2px inset; }
-    .section-badge.violet { color: var(--color-royal-violet); box-shadow: rgb(115,51,241) 0px 0px 0px 2px inset; }
-    .section-badge.gold { color: var(--color-antique-gold); box-shadow: rgb(215,183,59) 0px 0px 0px 2px inset; }
     .section-headline {
       font-size: clamp(32px, 5vw, 55px); font-weight: 800; line-height: 1.05; letter-spacing: 0;
       margin-bottom: 56px; max-width: 800px;
@@ -281,6 +250,7 @@
 
     /* ============ 关于 ============ */
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .about-grid .info-card:only-child { grid-column: 1 / -1; }
     .info-card {
       background: var(--color-card-white); color: var(--color-game-night-black);
       border-radius: var(--radius-cards); padding: 32px;
@@ -288,6 +258,18 @@
     }
     .info-card h3 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 16px; }
     .info-card p { font-size: 16px; font-weight: 800; line-height: 1.5; opacity: 0.8; }
+    .experience-list { display: grid; gap: 18px; }
+    .experience-item { border-left: 4px solid var(--color-signal-red); padding-left: 16px; }
+    .experience-item b { display: block; font-size: 17px; line-height: 1.35; }
+    .experience-item span { display: block; margin-top: 4px; font-size: 14px; opacity: 0.65; }
+    .proof-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      margin-top: 40px; border-top: 2px solid var(--color-game-night-black);
+    }
+    .proof-item { padding: 24px 20px 0 0; }
+    .proof-item strong { display: block; font-size: clamp(30px, 4vw, 52px); line-height: 1; }
+    .proof-item strong.compact { font-size: clamp(28px, 3.2vw, 44px); white-space: nowrap; }
+    .proof-item span { display: block; margin-top: 10px; font-size: 14px; opacity: 0.65; }
 
     /* ============ 能力 ============ */
     .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -299,9 +281,8 @@
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .service-card:hover { transform: rotate(0deg) translateY(-8px); }
-    .service-card.accent-red { box-shadow: rgb(254,47,47) 0px 0px 0px 2px inset; }
-    .service-card.accent-violet { box-shadow: rgb(115,51,241) 0px 0px 0px 2px inset; }
-    .service-card.accent-gold { box-shadow: rgb(215,183,59) 0px 0px 0px 2px inset; }
+    .service-card.accent-red { box-shadow: var(--color-signal-red) 0px 0px 0px 2px inset; }
+    .service-card.accent-violet, .service-card.accent-gold { box-shadow: var(--color-game-night-black) 0px 0px 0px 2px inset; }
     .service-card .num { display: block; font-size: 12px; font-weight: 800; opacity: 0.5; margin-bottom: 20px; }
     .service-card h3 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 16px; }
     .service-card p { font-size: 16px; font-weight: 800; line-height: 1.5; opacity: 0.8; margin-bottom: 20px; }
@@ -313,19 +294,26 @@
     }
 
     /* ============ 项目 ============ */
-    .project-list { display: flex; flex-direction: column; gap: 20px; }
+    .project-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .project-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      display: flex; min-height: 220px; align-items: flex-end; justify-content: space-between; gap: 24px;
       background: var(--color-card-white); color: var(--color-game-night-black);
       border-radius: var(--radius-cards); padding: 32px;
       box-shadow: rgb(0,0,0) 0px 0px 0px 2px inset; text-decoration: none;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .project-card.featured {
+      grid-column: 1 / -1; min-height: 280px;
+      background: var(--color-game-night-black); color: var(--color-card-white);
+      box-shadow: rgb(7,7,7) 0px 0px 0px 2px inset;
+    }
+    .project-card.soft { background: var(--color-soft-gray); }
+    .project-card.tint { background: var(--color-muted-red); }
     .project-card:hover { transform: translateY(-6px); }
     .project-card h3 { font-size: 28px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
     .project-card .meta { font-size: 14px; font-weight: 800; opacity: 0.6; }
     .project-card .desc { font-size: 16px; font-weight: 800; opacity: 0.8; margin-top: 8px; }
-    .project-card .arrow { flex-shrink: 0; color: var(--color-game-night-black); transition: transform 0.3s ease; }
+    .project-card .arrow { flex-shrink: 0; color: currentColor; font-size: 32px; line-height: 1; transition: transform 0.3s ease; }
     .project-card:hover .arrow { transform: translateX(8px); }
 
     /* ============ 文章 ============ */
@@ -350,8 +338,20 @@
     .article-info p { font-size: 16px; font-weight: 800; line-height: 1.5; opacity: 0.8; margin-bottom: 32px; }
 
     /* ============ 联系 ============ */
-    .contact-inner { max-width: 640px; }
+    .contact-inner { max-width: 920px; }
     .contact-inner p { font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--color-game-night-black); opacity: 0.75; margin-bottom: 40px; }
+    .contact-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .contact-detail {
+      appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+      min-width: 0; padding: 22px; border: 0; border-radius: var(--radius-cards);
+      background: var(--color-card-white); color: var(--color-game-night-black);
+      box-shadow: rgb(7,7,7) 0 0 0 2px inset; text-align: left; text-decoration: none;
+      font: inherit; cursor: pointer; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), background 0.25s ease;
+    }
+    .contact-detail:hover { transform: translateY(-4px); background: var(--color-muted-red); }
+    .contact-detail .label { font-size: 12px; font-weight: 800; text-transform: uppercase; opacity: 0.55; }
+    .contact-detail strong { max-width: 100%; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+    .contact-detail .hint { font-size: 12px; font-weight: 800; color: var(--color-signal-red); }
     .contact-links { display: flex; gap: 16px; flex-wrap: wrap; }
 
     /* ============ 页脚 ============ */
@@ -380,15 +380,43 @@
       .table .card-wrap:nth-child(9) { --x: 81.5% !important; }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .nav-links { display: none; }
       .table { display: none; }
-      .portrait-card { display: none; }
-      .about-grid, .services-grid, .article-card { grid-template-columns: 1fr; }
+      .about-grid, .services-grid, .article-card, .project-list { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: auto; }
       :root { --card-w: 140px; --card-h: 196px; --section-gap: 72px; }
-      .hero { min-height: 900px; }
-      .hero-headline { left: 8%; top: 15%; max-width: 84%; }
-      .hero-content { left: 8%; top: 43%; max-width: 84%; }
+      .hero { min-height: max(760px, 100dvh); }
+      .portrait-card { left: auto !important; right: 7%; top: 14% !important; }
+      .hero-headline { left: 8%; top: 14%; max-width: 55%; }
+      .hero-content { left: 8%; top: 53%; max-width: 84%; }
+      .proof-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .contact-details { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .container { padding: 0 20px; }
+      .logo { font-size: 20px; }
+      .nav-cta { padding: 10px 16px; }
+      .portrait-card { width: 116px; height: 162px; right: 6%; top: 15% !important; }
+      .portrait-card .card { box-shadow: rgb(255 255 255 / 0.75) 0 0 0 2px inset; }
+      .portrait-card .portrait-photo { filter: brightness(1.12) contrast(1.04); }
+      .hero-headline { left: 6%; max-width: 58%; }
+      .hero-headline .hero-wordmark { font-size: 25px; margin-bottom: 14px; }
+      .hero-headline h1 { font-size: 31px; }
+      .hero-content { left: 6%; max-width: 88%; }
+      .hero .subtitle { font-size: 16px; }
+      .section-headline { margin-bottom: 40px; }
+      .info-card, .service-card, .project-card, .article-info { padding: 24px; }
+      .project-card { min-height: 200px; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .proof-item strong { font-size: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -410,13 +438,15 @@
     </div>
   </header>
 
+  <main>
+
   <!-- Hero -->
   <section class="hero">
     <!-- 头像卡：左上角独立区域（绿框，比普通卡大 20%） -->
     <div class="card-wrap portrait-card" style="--x:4%; --y:15%; --rot:-5deg; --z:20; --delay:0.05s; --drop-rot:-20deg;">
       <div class="card-drop">
         <div class="card front portrait">
-          <img src="avatar.jpg" alt="宋华英头像" class="portrait-photo">
+          <img src="avatar.webp" alt="宋华英头像" class="portrait-photo" width="240" height="358">
         </div>
       </div>
     </div>
@@ -426,51 +456,51 @@
       <!-- 第一行：2 张 -->
       <div class="card-wrap" style="--x:65%; --y:15%; --rot:-12deg; --z:3; --delay:0.12s; --drop-rot:-40deg;">
         <div class="card-drop">
-          <div class="card front"><span class="card-text">改需求</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front"><span class="card-text">需求拆解</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
       <div class="card-wrap" style="--x:81%; --y:18%; --rot:10deg; --z:4; --delay:0.2s; --drop-rot:35deg;">
         <div class="card-drop">
-          <div class="card front red"><span class="card-text">数据驱动</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front red"><span class="card-text">AI Eval</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
 
       <!-- 第二行：3 张 -->
       <div class="card-wrap" style="--x:58%; --y:39%; --rot:-14deg; --z:5; --delay:0.28s; --drop-rot:-45deg;">
         <div class="card-drop">
-          <div class="card front"><span class="card-text">MVP</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front"><span class="card-text">MVP</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
       <div class="card-wrap" style="--x:71%; --y:42%; --rot:8deg; --z:6; --delay:0.36s; --drop-rot:30deg;">
         <div class="card-drop">
-          <div class="card front"><span class="card-text">AI 赋能</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front"><span class="card-text">RAG</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
       <div class="card-wrap" style="--x:84%; --y:38%; --rot:14deg; --z:7; --delay:0.44s; --drop-rot:-30deg;">
         <div class="card-drop">
-          <div class="card front gold"><span class="card-text">用户画像</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front gold"><span class="card-text">知识工程</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
 
       <!-- 第三行：4 张 -->
       <div class="card-wrap" style="--x:51%; --y:64%; --rot:-16deg; --z:8; --delay:0.52s; --drop-rot:40deg;">
         <div class="card-drop">
-          <div class="card front violet"><span class="card-text">Agent</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front violet"><span class="card-text">Agent</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
       <div class="card-wrap" style="--x:63%; --y:61%; --rot:-5deg; --z:9; --delay:0.6s; --drop-rot:-35deg;">
         <div class="card-drop">
-          <div class="card front red"><span class="card-text">A/B 测试</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front red"><span class="card-text">权限设计</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
       <div class="card-wrap" style="--x:75%; --y:65%; --rot:7deg; --z:10; --delay:0.68s; --drop-rot:32deg;">
         <div class="card-drop">
-          <div class="card front gold"><span class="card-text">0 → 1</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front gold"><span class="card-text">0 → 1</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
       <div class="card-wrap" style="--x:calc(100% - 220px); --y:60%; --rot:17deg; --z:11; --delay:0.76s; --drop-rot:45deg;">
         <div class="card-drop">
-          <div class="card front"><span class="card-text">Prompt</span><span class="card-brand">宋华英·PM</span></div>
+          <div class="card front"><span class="card-text">Workflow</span><span class="card-brand"><img src="owl-mark.png" alt=""><span>I日西</span></span></div>
         </div>
       </div>
     </div>
@@ -478,28 +508,15 @@
     <!-- 标题：头像右侧 -->
     <div class="hero-headline">
       <div class="hero-wordmark reveal">宋华英</div>
-      <h1 class="reveal d1">用 AI 打造<br>更好的产品。</h1>
+      <h1 class="reveal d1">把 AI 能力做成<br>真正能用的产品。</h1>
     </div>
 
     <!-- 简介等：头像下方 -->
     <div class="hero-content">
-      <p class="subtitle reveal d2">资深 AI 产品经理，专注 AI 产品规划、设计与落地。相信好的产品源于对用户与技术的深刻理解，让技术服务于人。</p>
-      <div class="hero-tags reveal d2">
-        <span>AI 产品规划</span>
-        <span>用户研究</span>
-        <span>增长策略</span>
-        <span>AI 工作流</span>
-        <span>产品写作</span>
-        <span>数据分析</span>
-      </div>
-      <div class="hero-stats reveal d2">
-        <div><b>5+</b>年产品经验</div>
-        <div><b>10+</b>篇文章</div>
-        <div><b>2</b>个开源项目</div>
-      </div>
+      <p class="subtitle reveal d2">AI 产品经理，5 年产品与数字化项目经验，聚焦 0 到 1、企业提效与复杂流程落地。</p>
       <div class="cta reveal d3">
-        <a href="#projects" class="btn btn-fill-red">查看项目</a>
-        <a href="https://www.woshipm.com/pd/6443791.html" target="_blank" class="btn btn-on-dark">阅读文章</a>
+        <a href="#projects" class="btn btn-fill-red">看项目</a>
+        <a href="https://github.com/Irixil" target="_blank" rel="noopener noreferrer" class="btn btn-on-dark">GitHub</a>
       </div>
     </div>
   </section>
@@ -508,16 +525,18 @@
   <section class="light-section" id="about">
     <div class="container">
       <span class="section-badge on-light reveal">About</span>
-      <h2 class="section-headline on-light reveal d1">把 AI 能力变成<br>真实的产品价值。</h2>
+      <h2 class="section-headline on-light reveal d1">五年产品经验，<br>用结果说明能力。</h2>
       <div class="about-grid">
         <div class="info-card reveal">
-          <h3>关于我</h3>
-          <p>我是一名资深 AI 产品经理，长期在人工智能与产品的交叉地带工作，关注 AI 如何重塑产品形态、提升效率与创造新体验。</p>
+          <h3>我做什么</h3>
+          <p>从用户研究、产品定位和 MVP 范围，到 AI 策略、RAG 知识工程、权限安全、Web 交付与效果评测，把复杂业务做成可运行、可验证的产品。</p>
         </div>
-        <div class="info-card reveal d1">
-          <h3>我的方法</h3>
-          <p>坚持用证据与数据做判断，从用户真实需求出发定义产品，让技术服务于人，而非为技术而技术。</p>
-        </div>
+      </div>
+      <div class="proof-grid reveal d2" aria-label="代表性项目结果">
+        <div class="proof-item"><strong>50+</strong><span>DeepWe 种子用户</span></div>
+        <div class="proof-item"><strong>72</strong><span>自动化回归用例</span></div>
+        <div class="proof-item"><strong>30%</strong><span>海外沟通效率提升</span></div>
+        <div class="proof-item"><strong class="compact">40% / 80%</strong><span>画图 / 素材查找提效</span></div>
       </div>
     </div>
   </section>
@@ -525,47 +544,46 @@
   <!-- 能力（黑） -->
   <section id="expertise">
     <div class="container">
-      <span class="section-badge red reveal">Expertise</span>
-      <h2 class="section-headline on-dark reveal d1">专业能力。</h2>
+      <h2 class="section-headline on-dark reveal">我把复杂流程，<br>做成可执行的产品。</h2>
       <div class="services-grid">
         <div class="service-card reveal" style="--r:-1.5deg;">
           <span class="num">01</span>
-          <h3>AI 产品规划</h3>
-          <p>从 0 到 1 定义 AI 产品方向，构建清晰的路线图与落地路径。</p>
+          <h3>AI 产品 0 到 1</h3>
+          <p>完成用户研究、定位、MVP、核心链路、AI 策略、权限体系、Web 交付与验证。</p>
           <div class="tags">
-            <span class="tag">AI 战略</span>
-            <span class="tag">路线图</span>
-            <span class="tag">PRD</span>
+            <span class="tag">用户研究</span>
+            <span class="tag">MVP</span>
+            <span class="tag">Eval</span>
           </div>
         </div>
         <div class="service-card accent-red reveal d1" style="--r:1.2deg;">
           <span class="num">02</span>
-          <h3>产品策略与增长</h3>
-          <p>洞察市场与用户，制定产品策略，驱动增长与商业化。</p>
+          <h3>企业 AI 架构</h3>
+          <p>把海外咨询拆成可运营场景，完成 Dify 私有化、RAG、模型选型和人工接管设计。</p>
           <div class="tags">
-            <span class="tag">竞品分析</span>
-            <span class="tag">增长</span>
-            <span class="tag">商业化</span>
+            <span class="tag">Dify</span>
+            <span class="tag">RAG</span>
+            <span class="tag">模型路由</span>
           </div>
         </div>
         <div class="service-card accent-gold reveal d1" style="--r:-1deg;">
           <span class="num">03</span>
-          <h3>用户研究与数据</h3>
-          <p>用数据驱动决策，深挖用户需求，验证产品假设。</p>
+          <h3>场景落地与推广</h3>
+          <p>搭建 5 套 ComfyUI Workflow，组织 LoRA 训练与团队培训，覆盖 60+ 名员工。</p>
           <div class="tags">
-            <span class="tag">用户访谈</span>
-            <span class="tag">数据</span>
-            <span class="tag">A/B</span>
+            <span class="tag">ComfyUI</span>
+            <span class="tag">LoRA</span>
+            <span class="tag">SOP</span>
           </div>
         </div>
         <div class="service-card accent-violet reveal d2" style="--r:1.5deg;">
           <span class="num">04</span>
-          <h3>AI 内容与自动化</h3>
-          <p>构建 AI 工作流与智能体，把想法高效转化为内容与工具。</p>
+          <h3>企业知识资产</h3>
+          <p>设计素材分类、搜索、版本和跨项目复用机制，把分散文件沉淀为可维护的工作中台。</p>
           <div class="tags">
-            <span class="tag">Prompt</span>
-            <span class="tag">工作流</span>
-            <span class="tag">Agent</span>
+            <span class="tag">信息架构</span>
+            <span class="tag">数据治理</span>
+            <span class="tag">工作台</span>
           </div>
         </div>
       </div>
@@ -575,28 +593,47 @@
   <!-- 项目（白） -->
   <section class="light-section" id="projects">
     <div class="container">
-      <span class="section-badge on-light reveal">Projects</span>
-      <h2 class="section-headline on-light reveal d1">开源项目。</h2>
+      <h2 class="section-headline on-light reveal">我发布的工作流与工具。</h2>
       <div class="project-list reveal d1">
-        <a href="https://github.com/Irixil/xiaohongshu-skill" target="_blank" class="project-card">
+        <a href="https://github.com/Irixil/irixi-project-forge" target="_blank" rel="noopener noreferrer" class="project-card featured">
           <div>
-            <h3>xiaohongshu-skill</h3>
-            <span class="meta">AI 工具 · ★ 9</span>
-            <p class="desc">把我们的想法转化成小红书的版本。</p>
+            <span class="meta">AI 产品工作流</span>
+            <h3>Irixi Project Forge</h3>
+            <p class="desc">为非技术产品经理和初学者设计的跨平台 AI 产品工作流，从模糊想法走到范围、交付、验证与可恢复记录。</p>
           </div>
-          <svg class="arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 6l6 6-6 6"></path>
-          </svg>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="https://github.com/Irixil/ai-pm-writing-skill" target="_blank" class="project-card">
+        <a href="https://github.com/Irixil/Noobi-rixi.ai" target="_blank" rel="noopener noreferrer" class="project-card tint">
           <div>
-            <h3>ai-pm-writing-skill</h3>
-            <span class="meta">AI 产品 · Python · ★ 2</span>
-            <p class="desc">AI 产品经理写作技能，用于证据导向的文章与反思性的产品随笔。</p>
+            <span class="meta">桌面 Agent 工具箱</span>
+            <h3>Noobi.ai</h3>
+            <p class="desc">基于 Codex App Server 的桌面游戏制作工作台，用受控 Agent 管线把一句创意变成可审查、可预览的浏览器游戏工程。</p>
           </div>
-          <svg class="arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 6l6 6-6 6"></path>
-          </svg>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/Irixil/archviz-asset-hub" target="_blank" rel="noopener noreferrer" class="project-card soft">
+          <div>
+            <span class="meta">企业工作台</span>
+            <h3>建筑素材中台</h3>
+            <p class="desc">面向建筑可视化团队的素材库与工作中台，支持分类、搜索、预览、版本和桌面端取用。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/Irixil/ishy-personal-writing-workflow" target="_blank" rel="noopener noreferrer" class="project-card soft">
+          <div>
+            <span class="meta">个人写作工作流</span>
+            <h3>I日西写作 Workflow</h3>
+            <p class="desc">面向证据型文章与产品随笔的个人 AI 写作流程，让研究、判断、写作和复核形成稳定链路。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/Irixil/xiaohongshu-skill" target="_blank" rel="noopener noreferrer" class="project-card tint">
+          <div>
+            <span class="meta">内容 Skill</span>
+            <h3>小红书概念解释器</h3>
+            <p class="desc">把长文、链接和笔记整理成适合中文初学者的小红书知识卡片，并完成事实、排版和缩略图检查。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -605,17 +642,16 @@
   <!-- 文章（黑） -->
   <section id="writing">
     <div class="container">
-      <span class="section-badge gold reveal">Writing</span>
-      <h2 class="section-headline on-dark reveal d1">最新文章。</h2>
-      <a href="https://www.woshipm.com/pd/6443791.html" target="_blank" class="article-card reveal d1">
+      <h2 class="section-headline on-dark reveal">写产品，也写真实需求。</h2>
+      <a href="https://www.woshipm.com/pd/6443791.html" target="_blank" rel="noopener noreferrer" class="article-card reveal d1">
         <div class="article-cover">
-          <img src="article-cover.jpg" alt="心理需求如此普遍，为什么心理 App 仍然很难成为刚需？">
+          <img src="article-cover.webp" alt="心理需求如此普遍，为什么心理 App 仍然很难成为刚需？" width="680" height="290">
         </div>
         <div class="article-info">
           <span class="article-tag">产品分析</span>
           <h3>心理需求如此普遍，为什么心理 App 仍然很难成为刚需？</h3>
           <p>我有心理需求，但我不需要一个心理 App。一段关于心理 App 需求、产品形态与行业现状的思考。</p>
-          <span class="btn btn-on-dark">阅读全文</span>
+          <span class="btn btn-on-light">阅读全文</span>
         </div>
       </a>
     </div>
@@ -625,16 +661,35 @@
   <section class="light-section" id="contact">
     <div class="container">
       <div class="contact-inner">
-        <span class="section-badge on-light reveal">Contact</span>
-        <h2 class="section-headline on-light reveal d1">聊聊你的想法。</h2>
-        <p class="reveal d2">如果你有 AI 产品的想法、合作机会，或只是想交流对产品与行业的思考，欢迎随时联系我。</p>
+        <h2 class="section-headline on-light reveal">聊聊 AI 产品和真实业务。</h2>
+        <p class="reveal d1">如果你正在做 AI 产品、企业工作流或知识工具，可以直接联系我，也欢迎通过 GitHub、文章主页或小红书找到我。</p>
+        <div class="contact-details reveal d2" aria-label="联系方式">
+          <a class="contact-detail" href="tel:+8619942325876">
+            <span class="label">电话</span>
+            <strong>199 4232 5876</strong>
+            <span class="hint">点击拨打</span>
+          </a>
+          <button class="contact-detail" type="button" data-copy-wechat="S112478" aria-label="复制微信号 S112478">
+            <span class="label">微信</span>
+            <strong>S112478</strong>
+            <span class="hint" aria-live="polite">点击复制</span>
+          </button>
+          <a class="contact-detail" href="mailto:shyjkmyt@gmail.com">
+            <span class="label">邮箱</span>
+            <strong>shyjkmyt@gmail.com</strong>
+            <span class="hint">点击发信</span>
+          </a>
+        </div>
         <div class="contact-links reveal d3">
-          <a href="https://github.com/Irixil" target="_blank" class="btn btn-on-light">GitHub</a>
-          <a href="https://www.woshipm.com/pd/6443791.html" target="_blank" class="btn btn-on-light">我的文章</a>
+          <a href="https://github.com/Irixil" target="_blank" rel="noopener noreferrer" class="btn btn-on-light">GitHub</a>
+          <a href="https://www.woshipm.com/u/1685307" target="_blank" rel="noopener noreferrer" class="btn btn-on-light">文章主页</a>
+          <a href="https://www.xiaohongshu.com/user/profile/6a704bb00000000013022403" target="_blank" rel="noopener noreferrer" class="btn btn-on-light">小红书</a>
         </div>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- 页脚（黑） -->
   <footer>
@@ -643,11 +698,12 @@
       <div class="footer-grid reveal d1">
         <div class="footer-col">
           <span class="label">项目</span>
-          <a href="https://github.com/Irixil" target="_blank">GitHub</a>
+          <a href="https://github.com/Irixil" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <div class="footer-col">
-          <span class="label">文章</span>
-          <a href="https://www.woshipm.com/pd/6443791.html" target="_blank">人人都是产品经理</a>
+          <span class="label">内容</span>
+          <a href="https://www.woshipm.com/u/1685307" target="_blank" rel="noopener noreferrer">人人都是产品经理</a>
+          <a href="https://www.xiaohongshu.com/user/profile/6a704bb00000000013022403" target="_blank" rel="noopener noreferrer">小红书 · AIRixi</a>
         </div>
         <div class="footer-col">
           <span class="label">定位</span>
@@ -655,15 +711,57 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2024 宋华英</span>
-        <span>用 AI 打造更好的产品。</span>
+        <span>© 2026 宋华英</span>
+        <span>I日西 | 把 AI 做成真正能用的产品。</span>
       </div>
     </div>
   </footer>
 
   <script>
+    // ============ 复制微信号 ============
+    (function () {
+      var button = document.querySelector('[data-copy-wechat]');
+      if (!button) return;
+      var hint = button.querySelector('.hint');
+      function showCopied() {
+        hint.textContent = '已复制';
+        window.setTimeout(function () { hint.textContent = '点击复制'; }, 2400);
+      }
+      function copyWithSelection(value) {
+        var input = document.createElement('textarea');
+        input.value = value;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
+        document.body.removeChild(input);
+        return copied;
+      }
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-copy-wechat');
+        if (copyWithSelection(value)) {
+          showCopied();
+          return;
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(value).then(showCopied).catch(function () {
+            hint.textContent = '请手动复制';
+          });
+          return;
+        }
+        hint.textContent = '请手动复制';
+      });
+    })();
+
     // ============ 滚动淡入 ============
     (function () {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -679,7 +777,7 @@
     (function () {
       var hero = document.querySelector('.hero');
       var table = document.querySelector('.table');
-      if (!hero || !table) return;
+      if (!hero || !table || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var raf = null;
       hero.addEventListener('mousemove', function (e) {
         if (raf) return;
@@ -691,6 +789,7 @@
           raf = null;
         });
       });
+      hero.addEventListener('mouseleave', function () { table.style.transform = 'translate(0,0)'; });
     })();
   </script>
 </body>
